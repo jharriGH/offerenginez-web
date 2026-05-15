@@ -30,8 +30,10 @@ export type Tier = 'solo' | 'agency' | 'whitelabel';
 
 export type CampaignStatus =
   | 'queued'
+  | 'processing'
   | 'building'
   | 'ready'
+  | 'sent'
   | 'live'
   | 'hot'
   | 'closed'
@@ -77,13 +79,19 @@ export const api = {
   createCampaign: (payload: {
     subscriber_id: string;
     business_name: string;
+    business_url?: string;
     niche: string;
-    website?: string;
+    city?: string;
+    state?: string;
     notes?: string;
   }) =>
     request<Campaign>('/offerenginez/campaigns', {
       method: 'POST',
       body: payload,
+    }),
+  generateCampaign: (id: string) =>
+    request<Campaign>(`/offerenginez/campaigns/${encodeURIComponent(id)}/generate`, {
+      method: 'POST',
     }),
   getCampaign: (id: string) => request<Campaign>(`/offerenginez/campaigns/${encodeURIComponent(id)}`),
   getCampaignAssets: (id: string) =>

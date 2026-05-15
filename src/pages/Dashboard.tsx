@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Navigate, Link } from 'react-router-dom';
+import { Navigate, Link, useSearchParams } from 'react-router-dom';
 import {
   Zap,
   Flame,
@@ -134,6 +134,8 @@ function AssetViewerModal({
 
 export default function Dashboard() {
   const sub = getSubscriber();
+  const [params] = useSearchParams();
+  const welcome = params.get('welcome') === 'true';
   if (!sub) return <Navigate to="/login" replace />;
 
   const [niches, setNiches] = useState<Niche[]>([]);
@@ -144,8 +146,10 @@ export default function Dashboard() {
   const [error, setError] = useState<string | null>(null);
 
   const [businessName, setBusinessName] = useState('');
+  const [businessUrl, setBusinessUrl] = useState('');
   const [selectedNiche, setSelectedNiche] = useState('');
-  const [website, setWebsite] = useState('');
+  const [city, setCity] = useState('');
+  const [stateCode, setStateCode] = useState('');
   const [creating, setCreating] = useState(false);
 
   async function refresh() {
@@ -180,14 +184,25 @@ export default function Dashboard() {
     if (!businessName || !selectedNiche) return;
     setCreating(true);
     try {
-      await api.createCampaign({
+      const created = await api.createCampaign({
         subscriber_id: sub!.id,
         business_name: businessName,
+        business_url: businessUrl || undefined,
         niche: selectedNiche,
-        website: website || undefined,
+        city: city || undefined,
+        state: stateCode || undefined,
       });
+      if (created?.id) {
+        try {
+          await api.generateCampaign(created.id);
+        } catch (genErr) {
+          console.warn('generate fallback:', genErr);
+        }
+      }
       setBusinessName('');
-      setWebsite('');
+      setBusinessUrl('');
+      setCity('');
+      setStateCode('');
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create campaign');
@@ -236,6 +251,12 @@ export default function Dashboard() {
             </Link>
           </div>
 
+          {welcome && (
+            <div className="mt-4 bg-gold/15 border border-gold/40 rounded-lg px-4 py-3 text-sm text-asphalt">
+              <span className="font-semibold text-asphalt">Welcome aboard.</span> Your subscription is active — spin up your first campaign below.
+            </div>
+          )}
+
           {error && (
             <div className="mt-4 text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
               {error}
@@ -250,20 +271,28 @@ export default function Dashboard() {
           </div>
 
           <section className="mt-8 card p-6">
-            <h2 className="font-display text-2xl mb-4">Spin Up a Campaign</h2>
-            <form onSubmit={createCampaign} className="grid sm:grid-cols-4 gap-3">
+            <h2 className="font-display text-2xl mb-1">Spin Up a Campaign</h2>
+            <p className="text-asphalt/70 text-sm mb-4">Drop a lead in. The engine builds and deploys all 10 assets.</p>
+            <form onSubmit={createCampaign} className="grid sm:grid-cols-6 gap-3">
               <input
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder="Business name"
                 required
-                className="border border-asphalt/20 rounded-md px-3 py-2 sm:col-span-1"
+                className="border border-asphalt/20 rounded-md px-3 py-2 sm:col-span-2"
+              />
+              <input
+                value={businessUrl}
+                onChange={(e) => setBusinessUrl(e.target.value)}
+                placeholder="Business URL"
+                type="url"
+                className="border border-asphalt/20 rounded-md px-3 py-2 sm:col-span-2"
               />
               <select
                 value={selectedNiche}
                 onChange={(e) => setSelectedNiche(e.target.value)}
                 required
-                className="border border-asphalt/20 rounded-md px-3 py-2 bg-white sm:col-span-1"
+                className="border border-asphalt/20 rounded-md px-3 py-2 bg-white sm:col-span-2"
               >
                 <option value="">Select niche…</option>
                 {niches.map((n) => (
@@ -273,15 +302,22 @@ export default function Dashboard() {
                 ))}
               </select>
               <input
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                placeholder="Website (optional)"
-                className="border border-asphalt/20 rounded-md px-3 py-2 sm:col-span-1"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="City"
+                className="border border-asphalt/20 rounded-md px-3 py-2 sm:col-span-2"
               />
-              <button type="submit" disabled={creating} className="btn-olive sm:col-span-1">
+              <input
+                value={stateCode}
+                onChange={(e) => setStateCode(e.target.value.toUpperCase().slice(0, 2))}
+                placeholder="State (e.g. AZ)"
+                maxLength={2}
+                className="border border-asphalt/20 rounded-md px-3 py-2 uppercase sm:col-span-1"
+              />
+              <button type="submit" disabled={creating} className="btn-olive sm:col-span-3">
                 {creating ? 'Launching...' : (
                   <>
-                    <Plus className="w-4 h-4 mr-1.5" /> Launch
+                    <Plus className="w-4 h-4 mr-1.5" /> Launch Campaign
                   </>
                 )}
               </button>

@@ -8,7 +8,7 @@ export default function CheckoutSuccess() {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      navigate(isLoggedIn() ? '/dashboard' : '/login');
+      navigate(isLoggedIn() ? '/dashboard?welcome=true' : '/login?welcome=true');
     }, 1800);
     return () => clearTimeout(t);
   }, [navigate]);
@@ -21,7 +21,7 @@ export default function CheckoutSuccess() {
         </div>
         <h1 className="mt-6 font-display text-5xl">You’re in.</h1>
         <p className="mt-2 text-cream/80">Redirecting to your dashboard…</p>
-        <Link to="/dashboard" className="btn-gold mt-6">
+        <Link to="/dashboard?welcome=true" className="btn-gold mt-6">
           <Flame className="w-4 h-4 mr-2" /> Open Dashboard
         </Link>
       </div>

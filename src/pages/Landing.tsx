@@ -38,9 +38,9 @@ const ASSETS = [
 ];
 
 const PAIN = [
-  { icon: <Hourglass className="w-7 h-7 text-gold" />, title: 'You waste hours per lead', body: 'Manual research, copywriting, design, and setup eats half your week before a single touch goes out.' },
-  { icon: <Target className="w-7 h-7 text-gold" />, title: 'Most leads ghost you', body: 'Generic offers and slow follow-up mean cold leads stay cold. You burn budget chasing crickets.' },
-  { icon: <ClipboardList className="w-7 h-7 text-gold" />, title: 'You can’t scale yourself', body: 'You’re the bottleneck. Agencies stall at 10 clients because no one can replicate the founder.' },
+  { icon: <ClipboardList className="w-7 h-7 text-gold" />, title: 'Manual Campaign Building', body: 'Hours of research, copywriting, design, and stitching tools together before a single touch goes out.' },
+  { icon: <Hourglass className="w-7 h-7 text-gold" />, title: 'Inconsistent Follow-Up', body: 'Leads ghost you because follow-up is slow, generic, and stops the second things get busy.' },
+  { icon: <Target className="w-7 h-7 text-gold" />, title: 'No Time to Scale', body: 'You’re the bottleneck. Agencies stall at 10 clients because no one can replicate the founder.' },
 ];
 
 const STEPS = [
@@ -328,23 +328,20 @@ export default function Landing() {
 
       {/* Math Stat Block */}
       <section className="bg-olive text-cream">
-        <div className="container-x py-16 grid sm:grid-cols-4 gap-6 text-center">
-          <div>
-            <p className="font-display text-5xl text-gold">90s</p>
-            <p className="mt-2 text-cream/80 text-sm">Average time from lead to live campaign</p>
-          </div>
-          <div>
-            <p className="font-display text-5xl text-gold">10</p>
-            <p className="mt-2 text-cream/80 text-sm">Production assets per campaign, every time</p>
-          </div>
-          <div>
-            <p className="font-display text-5xl text-gold">$0</p>
-            <p className="mt-2 text-cream/80 text-sm">Marginal cost to ship the next campaign</p>
-          </div>
-          <div>
-            <p className="font-display text-5xl text-gold">24/7</p>
-            <p className="mt-2 text-cream/80 text-sm">Hot-lead detection across every channel</p>
-          </div>
+        <div className="container-x py-16 text-center">
+          <p className="text-cream/70 text-xs font-semibold uppercase tracking-[0.3em]">Do The Math</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl leading-tight">
+            One Closed Roofing Client = <span className="text-gold">$14,000</span>.
+          </h2>
+          <p className="mt-2 font-display text-3xl sm:text-4xl text-cream/90">
+            Agency Plan = <span className="text-gold">$197/mo</span>.
+          </p>
+          <p className="mt-4 font-display text-4xl sm:text-5xl">
+            One Win Pays For <span className="text-gold">71 Months</span>.
+          </p>
+          <p className="mt-5 text-cream/75 max-w-2xl mx-auto text-sm">
+            We engineered the price so a single closed deal funds you for years. Everything after is pure margin.
+          </p>
         </div>
       </section>
 
