@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply bg-cream text-asphalt antialiased min-h-screen;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center bg-gold hover:bg-[#a3851f] text-asphalt font-semibold px-6 py-3 rounded-md shadow-card transition-colors;
+  }
+  .btn-olive {
+    @apply inline-flex items-center justify-center bg-olive hover:bg-[#4a5630] text-cream font-semibold px-6 py-3 rounded-md transition-colors;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center border border-asphalt/30 text-asphalt hover:bg-asphalt hover:text-cream font-semibold px-5 py-2.5 rounded-md transition-colors;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-asphalt/10 shadow-card;
+  }
+  .container-x {
+    @apply max-w-6xl mx-auto px-5 sm:px-8;
+  }
+}
